@@ -1,23 +1,60 @@
 <mjml>
   <mj-head>
-    <!-- <mj-preview>Ovo se vidi u inboxu pre otvaranja maila.</mj-preview> -->
+    <mj-title>Welcome — Aleksandar</mj-title>
 
-    <mj-attributes>
-      <mj-all font-family="Arial, sans-serif" />
-      <mj-text font-size="16px" line-height="24px" color="#333333" />
-      <mj-button
-        background-color="#DFA426"
-        color="#ffffff"
-        border-radius="6px"
-      />
-    </mj-attributes>
+    <mj-include path="./styles/lib/mj-class-helper-reset.mjml" />
+    <mj-include path="./styles/lib/mj-class-helper-padding.mjml" />
+    <mj-include path="./styles/lib/mj-class-helper-text-styles.mjml" />
+    <mj-include path="./styles/mj-class-user.mjml" />
+
+    <mj-breakpoint width="599px" />
+
+    <mj-include path="./styles/media-queries.css" type="css" />
+    <mj-include
+      path="./styles/lib/css-class-helper-padding.css"
+      type="css"
+      css-inline="inline"
+    />
+    <mj-include
+      path="./styles/lib/css-class-helper-margin.css"
+      type="css"
+      css-inline="inline"
+    />
+    <mj-include
+      path="./styles/lib/css-class-helper-text-styles.css"
+      type="css"
+      css-inline="inline"
+    />
+    <mj-include
+      path="./styles/css-class-user.css"
+      type="css"
+      css-inline="inline"
+    />
+    <mj-include
+      path="./styles/components/mj-list.css"
+      type="css"
+      css-inline="inline"
+    />
   </mj-head>
 
   <mj-body background-color="#EEEAEA">
+    <mj-include path="./styles/components/mso-sup.mjml" />
     <mj-include path="./partials/header.mjml" />
 
+    <mj-section css-class="mq-container">
+      <mj-column>
+        <mj-text css-class="text-center" mj-class="fs-16 lh-20 fc-copy">
+          Tekst kampanje
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
     <!-- Into section -->
-    <mj-section background-color="#fff" padding="0 0 20px 0">
+    <mj-section
+      css-class="mq-container"
+      background-color="#fff"
+      padding="0 0 20px 0"
+    >
       <mj-column>
         <mj-image
           src="https://n1info.rs/media/images/2026/12/7/1783333293_7I5A8523_copy_2.max-700x700.format-avif.avif"
@@ -28,9 +65,15 @@
           fluid-on-mobile="true"
         />
 
-        <mj-text align="center">
-          Zdravo, ovo je moj prvi MJML email. Aleksandar Cvetkovic</mj-text
+        <mj-text
+          css-class="text-center"
+          mj-class="fs-16 lh-20 fc-copy"
+          align="center"
         >
+          Zdravo, {{ firstName }}!
+        </mj-text>
+        <mj-divider border-color="#e5e5e5" border-width="1px" />
+        <mj-spacer height="16px" />
         <mj-button href="https://mjml.io"> Klikni ovde </mj-button>
       </mj-column>
     </mj-section>
@@ -39,6 +82,14 @@
     <mj-section background-color="#e5e5e5" padding="16px">
       <mj-column>
         <mj-text font-size="14px">Ovo je drugi red — druga section.</mj-text>
+
+        <mj-text css-class="mj-list" mj-class="fs-14 fc-copy pt-16">
+          <ul>
+            <li>Prva stavka</li>
+            <li>Druga stavka</li>
+            <li>Treća stavka</li>
+          </ul>
+        </mj-text>
       </mj-column>
     </mj-section>
 
@@ -51,6 +102,21 @@
         <mj-text align="center" font-size="14px">Desno</mj-text>
       </mj-column>
     </mj-section>
+
+    <!-- wrpper section -->
+    <!-- Wrapper demo -->
+    <mj-wrapper background-color="#dbeafe" padding="20px">
+      <mj-section padding="0">
+        <mj-column>
+          <mj-text font-weight="bold">Wrapper — prvi red</mj-text>
+        </mj-column>
+      </mj-section>
+      <mj-section padding="0">
+        <mj-column>
+          <mj-text>Wrapper — drugi red (ista plava „kutija“).</mj-text>
+        </mj-column>
+      </mj-section>
+    </mj-wrapper>
 
     <mj-include path="./partials/footer.mjml" />
   </mj-body>

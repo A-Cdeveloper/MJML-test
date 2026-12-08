@@ -1,6 +1,6 @@
 # MJML basics
 
-Personal sandbox for learning MJML email templates: `.mjml` in `src/` compiles to HTML in `dist/`.
+Learning sandbox for MJML email templates. Source `.mjml` in `src/` compiles to HTML in `dist/`. Layout follows a typical **company boilerplate**: `mj-include` partials + shared `styles/`.
 
 ## Requirements
 
@@ -10,64 +10,91 @@ Personal sandbox for learning MJML email templates: `.mjml` in `src/` compiles t
 
 ```bash
 npm install
+mkdir dist
 ```
-
-Create an empty `dist/` folder before the first build (or run `mkdir dist`).
 
 ## Scripts
 
 | Command | Description |
 |---------|-------------|
-| `npm run build` | Compiles all `src/**/*.mjml` files into `dist/` |
-| `npm run watch` | Re-runs build on every `.mjml` save (via nodemon) |
-
-### MJML 5 (CLI)
-
-Build uses the `-r` (read) flag, for example:
+| `npm run build` | Compiles `src/**/*.mjml` → `dist/` (includes enabled) |
+| `npm run watch` | Rebuild on save (nodemon; MJML `-w` is unreliable on Windows) |
 
 ```bash
-mjml -r "src/*.mjml" -o dist/
+npm run build
+# mjml -r "src/*.mjml" -o dist/ --config.allowIncludes true
 ```
-
-On Windows, the built-in `mjml -w` watch mode often does not detect saves. This repo uses **nodemon** instead.
 
 ## Project layout
 
 ```text
 src/
-  index.mjml       # campaign template (head includes + body)
-  partials/        # header, footer (mj-include)
+  index.mjml              # main template: <mj-head> includes + <mj-body>
+  partials/
+    header.mjml
+    footer.mjml
   styles/
-    lib/           # default mj-class + css-class helpers (do not edit)
-    components/    # e.g. mso-sup.mjml, mj-list.css
-    mj-class-user.mjml
-    css-class-user.css
-    media-queries.css
+    lib/                  # system defaults — avoid editing
+    mj-class-user.mjml    # your mj-class tokens
+    css-class-user.css    # your css-class rules
+    media-queries.css     # mobile (e.g. .mq-hide-mobile)
+    components/           # mso-sup.mjml, mj-list.css, …
 dist/
-  index.html       # generated output (do not edit by hand)
+  index.html              # generated — do not edit
 ```
 
-Build requires `--config.allowIncludes true` (see `package.json`).
+## How `index.mjml` is structured
 
-## Editor (Cursor / VS Code)
+**`<mj-head>`** (load once per campaign):
 
-Extension: **MJML Official** (`mjmlio.vscode-mjml`).
+1. `mj-title`
+2. MJML includes: `lib` reset → padding → text-styles → `mj-class-user.mjml`
+3. `mj-breakpoint width="599px"`
+4. CSS includes: `media-queries.css`, `lib` helpers (`type="css"`, many with `css-inline="inline"`), `css-class-user.css`, component CSS
 
-- Set the file language to **MJML** (status bar).
-- In-editor preview is optional; `npm run watch` plus opening `dist/*.html` in a browser is enough.
+**`<mj-body>`**:
+
+1. `mso-sup.mjml` (Outlook helpers)
+2. `partials/header.mjml`
+3. Campaign sections (your work)
+4. `partials/footer.mjml`
+
+## Two styling systems
+
+| System | Defined in | On the tag |
+|--------|------------|------------|
+| **MJML** | `*.mjml` in `styles/` (`mj-class` in `mj-attributes`) | `mj-class="fs-16 p-16"` |
+| **CSS** | `*.css` in `styles/` | `css-class="text-center mb-16"` |
+
+- Use **`lib/`** utilities + **`user`** files for brand-specific classes.
+- You can mix `mj-class` and `css-class` on one element; avoid duplicating the same property in both.
+- **Spacing between blocks:** prefer `mj-spacer` or padding classes (`pt-16`, `p-16`). Margin classes often fail in email clients.
+
+## Includes (MJML 5)
+
+`mj-include` is **off by default**. This repo enables it in `package.json`:
+
+`--config.allowIncludes true`
+
+CSS files in head:
+
+```xml
+<mj-include path="./styles/foo.css" type="css" css-inline="inline" />
+```
+
+## Variables
+
+MJML does **not** replace merge tags. Placeholders (e.g. `{{firstName}}`) pass through to HTML and are filled later by the ESP or build pipeline. Syntax depends on the team’s tooling.
+
+## Editor
+
+**MJML Official** (`mjmlio.vscode-mjml`) — set language mode to **MJML**. Preview is optional; `dist/*.html` in a browser is enough.
 
 ## Production notes
 
-- `mj-image` `src` must be a public **HTTPS** URL (CDN / ESP), not a local file path.
-- Typical email content width is ~**600px**; hero images often use `width="600px"`.
-- Prefer **JPG/PNG** for images; do not rely on AVIF in Outlook.
-
-## Learning roadmap
-
-1. `mj-include` — partials
-2. `mj-divider` / `mj-spacer`
-3. `mj-preview` / `mj-title`
-4. Align with company boilerplate (paths, naming, `{{variables}}` if used)
+- Images: public **HTTPS** URLs (CDN / ESP), not local paths.
+- Content width ~**600px**; hero images often `width="600px"`.
+- Prefer **JPG/PNG** over AVIF in Outlook.
 
 ## Links
 

@@ -1,0 +1,53 @@
+<mjml>
+  <mj-head>
+    <!-- <mj-preview>Ovo se vidi u inboxu pre otvaranja maila.</mj-preview> -->
+
+    <mj-attributes>
+      <mj-all font-family="Arial, sans-serif" />
+      <mj-text font-size="16px" line-height="24px" color="#333333" />
+      <mj-button
+        background-color="#DFA426"
+        color="#ffffff"
+        border-radius="6px"
+      />
+    </mj-attributes>
+  </mj-head>
+
+  <mj-body background-color="#EEEAEA">
+    <!-- Into section -->
+    <mj-section background-color="#fff" padding="0 0 20px 0">
+      <mj-column>
+        <mj-image
+          src="https://n1info.rs/media/images/2026/12/7/1783333293_7I5A8523_copy_2.max-700x700.format-avif.avif"
+          alt="Test slika"
+          padding="0"
+          padding-bottom="20px"
+          width="600px"
+          fluid-on-mobile="true"
+        />
+
+        <mj-text align="center">
+          Zdravo, ovo je moj prvi MJML email. Aleksandar Cvetkovic</mj-text
+        >
+        <mj-button href="https://mjml.io"> Klikni ovde </mj-button>
+      </mj-column>
+    </mj-section>
+
+    <!-- Content section -->
+    <mj-section background-color="#e5e5e5" padding="16px">
+      <mj-column>
+        <mj-text font-size="14px">Ovo je drugi red — druga section.</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- two columns -->
+    <mj-section background-color="#BDA3A3" padding="20px">
+      <mj-column>
+        <mj-text align="center" font-size="14px">Levo</mj-text>
+      </mj-column>
+      <mj-column>
+        <mj-text align="center" font-size="14px">Desno</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

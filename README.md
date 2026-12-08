@@ -35,12 +35,19 @@ On Windows, the built-in `mjml -w` watch mode often does not detect saves. This 
 
 ```text
 src/
-  index.mjml    # main practice template
+  index.mjml       # campaign template (head includes + body)
+  partials/        # header, footer (mj-include)
+  styles/
+    lib/           # default mj-class + css-class helpers (do not edit)
+    components/    # e.g. mso-sup.mjml, mj-list.css
+    mj-class-user.mjml
+    css-class-user.css
+    media-queries.css
 dist/
-  index.html    # generated output (do not edit by hand)
+  index.html       # generated output (do not edit by hand)
 ```
 
-Planned: `src/partials/` for `mj-include` (header, footer).
+Build requires `--config.allowIncludes true` (see `package.json`).
 
 ## Editor (Cursor / VS Code)
 
